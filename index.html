@@ -74,11 +74,13 @@
           <button class="nav-btn next" id="m-next" aria-label="Next photo">&rsaquo;</button>
         </div>
         <div class="dots" id="m-dots"></div>
+        <p class="caption" id="m-caption" aria-live="polite"></p>
       </div>
       <div class="m-text">
         <h2 id="m-title"></h2>
         <p id="m-text"></p>
         <p class="tags" id="m-tags"></p>
+        <a id="m-link">Project link</a>
       </div>
     </div>
   </dialog>
@@ -87,53 +89,85 @@
     const IMG = 'Assets/Images/';
     const PROJECTS = [
       {
-        title: "Vehicle Integration Test & Evaluation at Aurora",
-        summary: "Test plans, pass/fail evaluation, and analysis tools for Aurora Driver 2.0.",
-        text: "On the vehicle integration test and evaluation team for the Aurora Driver 2.0 release, I wrote and updated 30+ test plans against vehicle-level requirements. Each test ran on track with a truck, and the logs were analyzed by the test engineer, who looked at the logged data/events to mark the test pass or fail. I also built tools that streamlined that analysis, saving the team over 20 hours per testing cycle, and moved a subset of track tests into an offline simulation environment to cut down on time on the track.",
-        tags: "Test planning, data analysis, simulation, Python, C++",
-        imgs: ["aurora-1.jpg", "aurora-2.jpg"]
-      },
-      {
+        id: "drivetrain-data-acquisition",
         title: "Drivetrain Data Acquisition",
-        summary: "Custom PCB that logs engine and CVT RPM on our Baja car.",
-        text: "I designed a custom PCB in KiCad to measure engine RPM and CVT secondary RPM. It took three design iterations to reach the final board design. The shift data helped cut our 100m acceleration time by over 0.200 s and is now being used to tune our CVT for the 2027 car.",
+        summary: "A custom logger helped cut our Baja car’s 100 m acceleration time by over 0.20 seconds.",
+        text: "Data from my drivetrain logger helped the Baja team cut its 100 m acceleration time by over 0.20 seconds. I designed three iterations of a custom KiCad PCB to log engine RPM and CVT secondary RPM. The team is using the shift data to tune the CVT for the 2027 car.",
         tags: "PCB design (KiCad), Teensy 4.1, C++, MATLAB, data analysis",
-        imgs: ["cvt-daq-1.jpg", "cvt-daq-2.jpg", "cvt-daq-3.jpg", "cvt-daq-4.jpg"]
+        photos: [
+          { file: "cvt-daq-1.jpg", caption: "Drivetrain logger PCB on the bench." },
+          { file: "cvt-daq-5.jpg", caption: "Logger wiring and electronics inside the open enclosure." },
+          { file: "cvt-daq-2.jpg", caption: "Logger enclosure installed on the Baja car." },
+          { file: "cvt-daq-3.jpg", caption: "Drivetrain test hardware mounted on the car." },
+          { file: "cvt-daq-4.jpg", caption: "Recorded RPM traces used to analyze CVT shifts." }
+        ]
       },
       {
-        title: "Wheel Force Transducer Testing",
-        summary: "Load-case testing with a wheel force transducer for the 2027 car.",
-        text: "I developed the test plans and helped lead a testing cycle with a Michigan Scientific Wheel Force Transducer, which measures the forces and moments on a wheel, to collect load cases for the development of the 2027 car. We also recorded four linear potentiometers on the shocks at the same time, which let us validate the data.",
-        tags: "Test planning, wheel force transducer, linear potentiometers, data validation",
-        imgs: ["wft-1.jpg", "wft-2.jpg", "wft-3.jpg"]
-      },
-      {
+        id: "2027-car-steering-wheel",
         title: "2027 Car Steering Wheel",
         summary: "Steering wheel with a live-data display, now in manufacturing.",
         text: "I designed the steering wheel for University of Rochester Baja SAE’s 2027 car in NX. It holds a 4.3\u2033 display and a custom STM32 PCB that shows the driver live sensor data received over CAN bus. I designed the enclosure alongside the PCB so the display, electronics, and structure fit together. I ran FEA to confirm a factor of safety above 1.5, and designed and prototyped a custom quick release. The wheel is currently being manufactured.",
         tags: "Siemens NX, FEA, enclosure design, PCB design (KiCad), STM32, CAN bus",
-        imgs: ["steering-wheel-1.jpg", "steering-wheel-2.jpg", "steering-wheel-3.jpg"]
+        photos: [
+          { file: "steering-wheel-1.jpg", caption: "NX model of the steering wheel and display." },
+          { file: "steering-wheel-2.jpg", caption: "Finite element analysis of the steering wheel structure." },
+          { file: "steering-wheel-3.jpg", caption: "Live-data display under test on the car." }
+        ]
       },
       {
+        id: "wheel-force-transducer-testing",
+        title: "Wheel Force Transducer Testing",
+        summary: "Load-case testing with a wheel force transducer for the 2027 car.",
+        text: "I developed the test plans and helped lead a testing cycle with a Michigan Scientific Wheel Force Transducer, which measures the forces and moments on a wheel, to collect load cases for the development of the 2027 car. We also recorded four linear potentiometers on the shocks at the same time, which let us validate the data.",
+        tags: "Test planning, wheel force transducer, linear potentiometers, data validation",
+        photos: [
+          { file: "wft-1.jpg", caption: "Wheel force transducer installed on the Baja car." },
+          { file: "wft-2.jpg", caption: "Baja car during the test session." },
+          { file: "wft-3.jpg", caption: "Linear potentiometer mounted at the suspension." }
+        ]
+      },
+      {
+        id: "aurora-integration-testing",
+        title: "Vehicle Integration Test & Evaluation at Aurora",
+        summary: "Test plans, pass/fail evaluation, and analysis tools for Aurora Driver 2.0.",
+        text: "On the vehicle integration test and evaluation team for the Aurora Driver 2.0 release, I wrote and updated 30+ test plans against vehicle-level requirements. Each test ran on track with a truck, and the logs were analyzed by the test engineer, who looked at the logged data/events to mark the test pass or fail. I also built tools that streamlined that analysis, saving the team over 20 hours per testing cycle, and moved a subset of track tests into an offline simulation environment to cut down on time on the track.",
+        tags: "Test planning, data analysis, simulation, Python, C++",
+        photos: [
+          { file: "aurora-1.jpg", caption: "Aurora test truck." }
+        ]
+      },
+      {
+        id: "modular-can-bus-data-acquisition",
         title: "Modular CAN Bus Data Acquisition",
         summary: "Modular CAN bus system that adds new sensors in minutes.",
-        text: "A modular data acquisition system built on custom STM32 PCBs in waterproof enclosures, designed to handle vibration, moisture, and EMI. CAN bus nodes are placed throughout the car, and each node has the sensors near it wired in, so a new sensor can be added in minutes.",
+        text: "I designed the STM32 sensor node PCB for our modular CAN bus data acquisition system. Each board supports four analog channels and four digital inputs. The nodes sit in waterproof enclosures throughout the car and connect to nearby sensors, so we can add a new sensor in minutes.",
         tags: "STM32, CAN bus, PCB design (KiCad), enclosure design, C++",
-        imgs: ["can-daq-1.jpg", "can-daq-2.jpg", "can-daq-3.jpg"]
+        photos: [
+          { file: "can-daq-1.jpg", caption: "KiCad layout of the STM32 sensor node PCB." }
+        ]
       },
       {
+        id: "model-rocket",
         title: "Model Rocket",
         summary: "Reached 1,500 ft at Mach 0.6.",
         text: "I led a launch that reached 1,500 feet at Mach 0.6. I calculated the aerodynamic forces for stability, designed the fin can and nose cone in Fusion 360 and 3D printed them, wired a fail-safe launch controller, and built a portable launch pad.",
         tags: "Fusion 360, 3D printing, aerodynamic analysis, launch controller",
-        imgs: ["rocket-1.jpg", "rocket-2.jpg", "rocket-3.jpg"]
+        photos: [
+          { file: "rocket-1.jpg", caption: "Model rocket at liftoff." },
+          { file: "rocket-2.jpg", caption: "Assembled model rocket before launch." },
+          { file: "rocket-3.jpg", caption: "3D-printed fin can." }
+        ]
       },
       {
+        id: "self-balancing-inverted-pendulum",
         title: "Self-Balancing Inverted Pendulum",
         summary: "Built from scratch for a STEM symposium.",
         text: "I designed the pendulum from scratch in Fusion 360 and implemented a PID controller in C++ to balance it.",
         tags: "Fusion 360, C++, PID control",
-        imgs: ["pendulum-1.jpg", "pendulum-2.jpg"]
+        photos: [
+          { file: "pendulum-1.jpg", caption: "Inverted pendulum at the STEM symposium." },
+          { file: "pendulum-2.jpg", caption: "Controller wiring and electronics on the prototype." }
+        ]
       }
     ];
 
@@ -152,12 +186,13 @@
       b.querySelector('.res').textContent = p.summary;
       b.addEventListener('click', () => open(i));
       grid.appendChild(b);
-      Promise.all(p.imgs.map(n => exists(IMG + n))).then(r => {
-        p.ok = p.imgs.filter((_, k) => r[k]).map(n => IMG + n);
+      Promise.all(p.photos.map(photo => exists(IMG + photo.file))).then(r => {
+        p.ok = p.photos.filter((_, k) => r[k]);
         if (p.ok.length) {
           const t = b.querySelector('.thumb');
-          t.querySelector('img').src = p.ok[0];
+          t.querySelector('img').src = IMG + p.ok[0].file;
           t.classList.remove('empty');
+          if (modal.open && cur === i) show(idx);
         }
       });
     });
@@ -167,13 +202,15 @@
       stage.classList.toggle('none', !list.length);
       stage.classList.toggle('single', list.length === 1);
       if (!list.length) {
-        $('m-empty').textContent = 'Add photos to ' + IMG + ' (' + p.imgs.join(', ') + ')';
+        $('m-empty').textContent = 'No photos available.';
+        $('m-caption').textContent = '';
         $('m-dots').innerHTML = '';
         return;
       }
       idx = (n + list.length) % list.length;
-      $('m-img').src = list[idx];
-      $('m-img').alt = p.title + ', photo ' + (idx + 1) + ' of ' + list.length;
+      $('m-img').src = IMG + list[idx].file;
+      $('m-img').alt = list[idx].caption;
+      $('m-caption').textContent = list[idx].caption;
       const dots = $('m-dots');
       dots.innerHTML = '';
       if (list.length > 1) list.forEach((_, k) => {
@@ -185,22 +222,47 @@
       });
     }
 
+    function projectHash() {
+      return PROJECTS.findIndex(p => '#' + p.id === location.hash);
+    }
+
+    function syncProject() {
+      const i = projectHash();
+      if (i >= 0) {
+        if (!modal.open || cur !== i) open(i);
+      } else if (modal.open) {
+        modal.close();
+      }
+    }
+
     function open(i) {
       cur = i; idx = 0;
       const p = PROJECTS[i];
       $('m-title').textContent = p.title;
       $('m-text').textContent = p.text;
       $('m-tags').textContent = p.tags;
+      const hash = '#' + p.id;
+      $('m-link').href = hash;
+      if (location.hash !== hash) history.replaceState(history.state, '', hash);
       show(0);
       document.documentElement.classList.add('lock');
-      modal.showModal();
+      if (!modal.open) modal.showModal();
     }
 
     $('m-prev').addEventListener('click', () => show(idx - 1));
     $('m-next').addEventListener('click', () => show(idx + 1));
     $('m-close').addEventListener('click', () => modal.close());
     modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
-    modal.addEventListener('close', () => document.documentElement.classList.remove('lock'));
+    modal.addEventListener('close', () => {
+      if (modal.open) return;
+      document.documentElement.classList.remove('lock');
+      if (cur === projectHash()) {
+        history.replaceState(history.state, '', location.pathname + location.search);
+      }
+      cur = null;
+    });
+    window.addEventListener('hashchange', syncProject);
+    syncProject();
     modal.addEventListener('keydown', e => {
       if (e.key === 'ArrowLeft') show(idx - 1);
       if (e.key === 'ArrowRight') show(idx + 1);
